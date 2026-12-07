@@ -1,0 +1,456 @@
+
+/* ========================================
+   1. VARIABLES
+======================================== */
+
+:root {
+    --bordesbonitos: 39.681px;
+
+    --principal: #f5f4f0;
+    --negro: rgb(1, 1, 1);
+    --escomoazul: rgb(66, 88, 99);
+    --Unverdebienbonitoparalastarjetaspequeñas: rgb(28, 58, 32);
+    --Amarillopalosbordesdelastarjetas: rgb(242, 166, 59);
+    --colorrojozapato: rgb(126, 26, 25);
+}
+
+
+/* ========================================
+   2. FUENTES
+======================================== */
+
+@font-face {
+    font-family: 'Lucida Sans';
+    src: url('../fuentes/lucida-sans/LSANS.TTF') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'vogue';
+    src: url('../fuentes/vogue/Vogue-Regular.otf');
+}
+
+h1, h2, h3 {
+    font-family: 'vogue';
+}
+
+
+/* ========================================
+   3. ESTILOS GENERALES
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lucida Sans', sans-serif;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+
+/* ========================================
+   4. NAVBAR - ESCRITORIO
+======================================== */
+
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    width: 100%;
+    height: 80px;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    background-color: var(--principal);
+
+    border-bottom: 2px solid var(--Unverdebienbonitoparalastarjetaspequeñas);
+
+    transition:
+        background-color 0.3s ease,
+        padding 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Logos */
+
+.logonav {
+    width: 85px;
+    display: flex;
+}
+
+.logonavdos {
+    width: 100px;
+    display: none;
+}
+
+/* Contenedor de enlaces */
+
+.navdiv {
+    width: 80%;
+}
+
+.navlista {
+    width: 100%;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 50px;
+}
+
+nav ul {
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.navlista li:hover a {
+    color: var(--escomoazul);
+}
+
+/* Navbar al desplazarse */
+
+.nav.nav-scroll {
+    background-color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+
+    box-shadow: 0 4px 15px rgb(0 0 0 / 20%);
+    padding-block: 5px;
+
+    border-bottom-left-radius: var(--bordesbonitos);
+    border-bottom-right-radius: var(--bordesbonitos);
+}
+
+.nav.nav-scroll a {
+    color: var(--principal);
+}
+
+.nav.nav-scroll .logonav {
+    display: none;
+}
+
+.nav.nav-scroll .logonavdos {
+    display: flex;
+}
+
+
+/* ========================================
+   5. BOTÓN HAMBURGUESA
+======================================== */
+
+.hamburguesa {
+    display: none;
+
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    flex-direction: column;
+    gap: 6px;
+
+    padding: 10px;
+}
+
+.hamburguesa span {
+    width: 28px;
+    height: 3px;
+
+    background-color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    border-radius: 5px;
+
+    transition: 0.3s ease;
+}
+
+
+/* ========================================
+   6. HEADER - ESCRITORIO
+======================================== */
+
+header {
+    position: relative;
+    overflow: hidden;
+
+    margin-top: 80px;
+    height: 400px;
+    
+    background-color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+}
+
+.fondo-video {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    z-index: 0;
+}
+
+.contenido {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: 400px;
+
+    color: white;
+
+    background: linear-gradient(
+        90deg,
+        rgba(28, 58, 32, 1) 30%,
+        rgba(28, 58, 32, 0.6) 70%,
+        rgba(28, 58, 32, 0.1) 100%
+    );
+}
+
+.contenido div {
+    height: 100%;
+    margin-left: 100px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+
+.texto-header {
+    max-width: 650px;
+    padding-right: 20px;
+}
+
+.texto-header h1 {
+    font-size: clamp(35px, 5vw, 60px);
+    line-height: 1.1;
+    color: var(--Amarillopalosbordesdelastarjetas);
+}
+
+.texto-header p {
+    font-size: clamp(14px, 1.5vw, 18px);
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   7. TABLETS
+======================================== */
+
+@media (max-width: 1024px) {
+
+    /* Navbar */
+
+    .navlista {
+        gap: 15px;
+    }
+
+    .navdiv {
+        width: 85%;
+    }
+
+    .logonav {
+        width: 65px;
+    }
+
+    .navlista a {
+        font-size: 12px;
+    }
+
+    /* Header sin vídeo */
+
+    .fondo-video {
+        display: none;
+    }
+
+    header {
+        height: 350px;
+        background-color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    }
+
+    .contenido {
+        height: 350px;
+        background: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    }
+
+    .contenido div {
+        margin-left: 60px;
+    }
+
+}
+
+
+/* ========================================
+   8. MÓVILES
+======================================== */
+
+@media (max-width: 768px) {
+
+    /* Navbar */
+
+    .nav {
+        height: 70px;
+        justify-content: space-between;
+        padding: 0 20px;
+    }
+
+    .logonav {
+        width: 65px;
+    }
+
+    .logonavdos {
+        width: 75px;
+    }
+
+    /* Hamburguesa */
+
+    .hamburguesa {
+        display: flex;
+        z-index: 1002;
+    }
+
+    .nav.nav-scroll .hamburguesa span {
+        background-color: var(--principal);
+    }
+
+    /* Menú desplegable */
+
+    .navdiv {
+        position: absolute;
+        top: 70px;
+        left: 0;
+
+        width: 100%;
+
+        display: none;
+        padding: 20px 0;
+
+        background-color: var(--principal);
+        border-bottom: 2px solid var(--Unverdebienbonitoparalastarjetaspequeñas);
+
+        box-shadow: 0 5px 10px rgb(0 0 0 / 10%);
+    }
+
+    .navdiv.activo {
+        display: block;
+    }
+
+    .navlista {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .navlista li {
+        text-align: center;
+    }
+
+    .navlista a {
+        color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+        font-size: 16px;
+    }
+
+    /* Menú desplegado al hacer scroll */
+
+    .nav.nav-scroll .navdiv {
+        background-color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    }
+
+    .nav.nav-scroll .navlista a {
+        color: var(--principal);
+    }
+
+    /* Animación hamburguesa */
+
+    .hamburguesa.activo span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .hamburguesa.activo span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburguesa.activo span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    /* Header */
+
+    header {
+        margin-top: 70px;
+        height: 350px;
+    }
+
+    .fondo-video {
+        display: none;
+    }
+
+    .contenido {
+        height: 350px;
+        background-color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    }
+
+    .contenido div {
+        margin-left: 0;
+        padding: 25px;
+
+        align-items: flex-start;
+        justify-content: center;
+    }
+
+    .texto-header {
+        max-width: 100%;
+        padding-right: 0;
+    }
+
+    .texto-header h1 {
+        font-size: clamp(32px, 8vw, 45px);
+    }
+
+    .texto-header p {
+        font-size: 15px;
+    }
+
+}
+
+
+/* ========================================
+   9. MÓVILES PEQUEÑOS
+======================================== */
+
+@media (max-width: 380px) {
+
+    header,
+    .contenido {
+        height: 320px;
+    }
+
+    .contenido div {
+        padding: 18px;
+    }
+
+    .texto-header h1 {
+        font-size: 32px;
+    }
+
+    .texto-header p {
+        font-size: 14px;
+    }
+
+}

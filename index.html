@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ellos no tienen voz</title>
+
+<!--=============================================================================
+    ICONOS Y ESTILOS CSS
+    -----------------------------------------------------------------------------
+    Se enlaza Font Awesome (estrellas de merchandising) y las hojas de estilo
+    específicas para cada componente o sección.
+=============================================================================-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="styles/stylenav.css">
+    <link rel="stylesheet" href="styles/styleods.css">
+    <link rel="stylesheet" href="styles/styletransmedia.css">
+    <link rel="stylesheet" href="styles/stylegrupo.css">
+    <link rel="stylesheet" href="styles/stylemercha.css">
+    <link rel="stylesheet" href="styles/mapa.css">
+    <link rel="stylesheet" href="styles/footer.css">
+</head>
+
+<body>
+
+<!--=============================================================================
+    BARRA DE NAVEGACIÓN (NAV)
+    -----------------------------------------------------------------------------
+    Contiene los logotipos principales y los enlaces rápidos de navegación interna.
+=============================================================================-->
+<nav class="nav" id="nav">
+
+    <img src="img/logos/logoverde.png"
+         alt="Logo del proyecto"
+         class="logonavdos">
+
+    <img src="img/logos/logoverdesincirculo.png"
+         alt="Logo del proyecto"
+         class="logonav">
+
+    <!-- Botón hamburguesa -->
+    <button class="hamburguesa" id="hamburguesa"
+            aria-label="Abrir menú"
+            aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div class="navdiv" id="navdiv">
+        <ul class="navlista">
+            <li><a href="#ods-problematica">ODS y<br> Problemática</a></li>
+            <li><a href="#transmedia">Transmedia</a></li>
+            <li><a href="#mapa">Mapa<br>Interactivo</a></li>
+            <li><a href="#Equipo">Equipo</a></li>
+            <li><a href="#Mercha">Merchandising</a></li>
+            <li><a href="#Contacto">Contacto</a></li>
+        </ul>
+    </div>
+
+</nav>
+
+<!--=============================================================================
+    SECCIÓN DE CABECERA (HEADER) Y HERO
+    -----------------------------------------------------------------------------
+    Incluye el video de fondo en bucle y el título principal del proyecto.
+=============================================================================-->
+<header>
+    <video autoplay muted loop playsinline class="fondo-video">
+        <source src="img/entrevista 2.mp4" type="video/mp4">
+    </video>
+
+    <div class="contenido">
+        <div class="texto-header">
+            <h1>Ellos No Tienen Voz</h1>
+
+            <p>
+                En <strong>Ellos No Tienen Voz</strong> queremos
+                concientizar sobre las especies locales de Sabana Norte,
+                y cómo podemos contribuir a su protección.
+            </p>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<!--=============================================================================
+    SECCIÓN ODS Y PROBLEMÁTICA
+    -----------------------------------------------------------------------------
+    Explica el Objetivo de Desarrollo Sostenible 15 y la problemática ambiental en Chía.
+=============================================================================-->
+<section class="ods-problematica" id="ods-problematica">
+    <!-- Bloque ODS 15 -->
+    <div class="Karenpaga">
+        <div class="ods">
+            <img src="img/odsquince.png" alt="Icono ODS 15">
+            <div class="definición">
+                <h2>El Objetivo de Desarrollo Sostenible 15 (ODS 15): </h2>
+                <p>Vida de ecosistemas terrestres busca proteger, restaurar y promover el uso sostenible de los ecosistemas terrestres.</p>
+            </div>
+        </div>
+        <div class="listaods">
+            <h3>Sus metas principales son:</h3>
+            <ul>
+                <li>-Detener la pérdida de biodiversidad y evitar la extinción de especies en peligro.</li>
+                <li>-Luchar contra la desertificación y rehabilitar las tierras degradadas.</li>
+                <li>-Gestionar de forma sostenible los bosques y frenar la deforestación.</li>
+                <li>-Proteger los ecosistemas de montaña y los hábitats naturales.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Bloque Problemática Local -->
+    <div class="Karenpaga">
+        <div class="listaproblemáticaprincipal">
+            <img src="img/fotoproblematica.jpeg" alt="Fotografía representativa de la problemática" class="imgproblemática">
+
+            <ul class="listaproblemática">
+                <li>-La deforestación masiva</li>
+                <li>-La caza furtiva y el tráfico de fauna</li>
+                <li>-La desertificación y degradación del suelo</li>
+                <li>-La propagación de especies exóticas invasoras</li>
+                <li>-Los incendios forestales descontrolados</li>
+            </ul>
+        </div>
+        <div class="problematica">
+            <div class="gisselmuere">
+                <h2>Problemática</h2>
+                <p>La expansión urbana en Chía está transformando y 
+                   fragmentando los hábitats naturales, poniendo en 
+                   riesgo la biodiversidad y obligando a muchas especies 
+                   a desplazarse o adaptarse a entornos cada vez más 
+                   reducidos. Mientras la ciudad crece, muchos animales 
+                   pierden su hogar.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--=============================================================================
+    SECCIÓN TRANSMEDIA
+    -----------------------------------------------------------------------------
+    Espacio reservado para el cortometraje y componentes multiplataforma.
+=============================================================================-->
+<section class="transmedia" id="transmedia">
+    <div class="etiqueta">
+        <p>Transmedia</p>
+    </div>
+    <h2>UNA VOZ MUCHAS FORMAS</h2>
+
+    <div class="cortometraje">
+        <iframe
+            src="https://www.youtube.com/embed/zJSe5pxLHJs?si=3RR_FIs24m6tEPnw"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <div class="redesymercha">
+        <a href="https://www.instagram.com/e_n_t_v?avpt=MW5hcWFmY2Vhc3B4cQ==" class="insta-link" target="_blank" rel="noopener noreferrer">
+            <div class="insta">
+                <img src="img/iconos/Insta.png" alt="Icono de Instagram" class="iconoinsta">
+                <p>Síguenos en Instagram</p>
+                <span class="insta-handle">@e_n_t_v</span>
+            </div>
+        </a>
+
+        <div class="mercha">
+    <a href="#Mercha" class="mercha-link">
+        <div class="mercha-slider" id="track">
+            <img src="img/Muchamercha.jpg" alt="Colección de merchandising">
+            <img src="img/Merchamodelouno.jpg" alt="Modelo portando merchandising">
+            <img src="img/Merchamodelocuatro.jpg" alt="Modelo portando merchandising">
+        </div>
+    </a>
+    <div class="mercha-controls">
+        <button type="button" id="prev" aria-label="Imagen anterior">‹</button>
+        <div class="mercha-dots" id="merchaDots" aria-label="Indicadores de diapositiva"></div>
+        <button type="button" id="next" aria-label="Imagen siguiente">›</button>
+    </div>
+</div>
+    </div>
+</section>
+
+<!--=============================================================================
+    SECCIÓN MAPA INTERACTIVO (BIODIVERSIDAD VALVANERA)
+    -----------------------------------------------------------------------------
+    Permite explorar los marcadores de fauna y añadir reportes ciudadanos.
+=============================================================================-->
+<section class="pagina-biodiversidad" id="mapa">
+  <div class="encabezado">
+    <p class="sobrelinea">BIODIVERSIDAD · VALVANERA</p>
+    <h1>Mapa interactivo de fauna</h1>
+    <p>Selecciona un marcador para conocer la especie. También puedes pulsar cualquier zona del mapa para añadir un avistamiento ciudadano.</p>
+  </div>
+
+  <div id="impacto" aria-labelledby="titulo-mapa">
+    <div class="barra-mapa">
+      <div>
+        <h2 id="titulo-mapa">Explora el territorio</h2>
+        <p>Marcadores verdes: especies · Marcadores dorados: aportes ciudadanos</p>
+      </div>
+      <span class="leyenda"><i class="punto-leyenda especie"></i> Especies <i class="punto-leyenda ciudadano"></i> Visitantes</span>
+    </div>
+
+    <!-- Contenedor del mapa de la reserva -->
+    <div class="mapa" id="mapaInteractivo" aria-label="Mapa interactivo de fauna">
+      <img class="imagenMapa" src="img/valvanera.png" alt="Mapa ilustrado de la reserva de Valvanera" onerror="this.style.display='none'; this.parentElement.classList.add('mapa-sin-imagen')">
+
+      <!-- Botones / Puntos interactivos de animales -->
+      <button class="punto punto1" type="button" style="top:15%;left:45%" data-animal="buho" aria-label="Búho orejudo">
+        <img src="img/Animalitos/Buho.png" alt="" class="animales">
+      </button>
+      <button class="punto punto2" type="button" style="top:30%;left:70%" data-animal="abeja" aria-label="Abeja sin aguijón">
+        <img src="img/Animalitos/Abeja.png" alt="">
+      </button>
+      <button class="punto punto3" type="button" style="top:75%;left:65%" data-animal="lagartija" aria-label="Lagartija andina">
+        <img src="img/Animalitos/lagartijo.png" alt="">
+      </button>
+      <button class="punto punto4" type="button" style="top:60%;left:25%" data-animal="zorro" aria-label="Zorro cangrejero">
+        <img src="img/Animalitos/lobo.png" alt="">
+      </button>
+      <button class="punto punto5" type="button" style="top:35%;left:82%" data-animal="tigrillo" aria-label="Tigrillo lanudo">
+        <img src="img/Animalitos/tigrillo.png" alt="">
+      </button>
+      <button class="punto punto6" type="button" style="top:48%;left:42%" data-animal="zariguella" aria-label="Zarigüeya">
+        <img src="img/Animalitos/zarihuella.png" alt="">
+      </button>
+      <button class="punto punto7" type="button" style="top:28%;left:22%" data-animal="curi" aria-label="Curí">
+        🐹
+      </button>
+      <button class="punto punto8" type="button" style="top:22%;left:58%" data-animal="tingua" aria-label="Tingua azul">
+        <img src="img/Animalitos/Pajaro.png" alt="">
+      </button>
+      <button class="punto punto9" type="button" style="top:52%;left:55%" data-animal="comadreja" aria-label="Comadreja">
+        <img src="img/Animalitos/nutria.png" alt="">
+      </button>
+    </div>
+    <p class="ayuda-mapa">💡 Pulsa un punto para abrir su ficha. Pulsa un espacio libre para dejar una nota o un avistamiento.</p>
+  </div>
+
+  <!-- Modal para mostrar la ficha informativa de cada especie -->
+  <div class="modal-overlay" id="modalFicha" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalNombre">
+    <article class="modal-card">
+      <button class="modal-cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
+      <img id="modalImagen" class="modal-imagen" src="" alt="">
+      <div class="modal-contenido">
+        <span id="modalEstado" class="modal-badge">Estado</span>
+        <h2 id="modalNombre">Nombre de especie</h2>
+        <p id="modalCientifico" class="cientifico"></p>
+        <p id="modalDescripcion"></p>
+        <div class="modal-info-box"><h3>Hábitat</h3><p id="modalHabitat"></p></div>
+        <div class="modal-info-box"><h3>Amenazas</h3><p id="modalAmenazas"></p></div>
+        <div class="modal-info-box"><h3>¿Sabías que…?</h3><p id="modalCurioso"></p></div>
+        <button id="btnEliminarReporte" class="btn-eliminar" type="button" hidden>Eliminar mi nota</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Modal con formulario para añadir un avistamiento ciudadano -->
+  <div class="modal-overlay" id="modalFormulario" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="titulo-formulario">
+    <form class="modal-card formulario" id="formNuevoPunto">
+      <button class="modal-cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
+      <div class="modal-contenido">
+        <span class="sobrelinea">PARTICIPACIÓN CIUDADANA</span>
+        <h2 id="titulo-formulario">Añadir un avistamiento</h2>
+        <p>Comparte lo que viste o una nota sobre este lugar.</p>
+        <label for="inputComentario">Comentario</label>
+        <textarea id="inputComentario" rows="4" maxlength="800" required placeholder="¿Qué observaste?..."></textarea>
+        <label for="inputImagen">Fotografía (opcional)</label>
+        <input id="inputImagen" type="file" accept="image/*">
+        <div class="acciones-formulario">
+          <button class="btn-secundario" type="button" data-cerrar>Cancelar</button>
+          <button class="btn-principal" type="submit">Guardar nota</button>
+        </div>
+        <p class="nota-privacidad">Las notas se guardan únicamente en este navegador mediante localStorage.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!--=============================================================================
+    SECCIÓN EQUIPO DE TRABAJO
+    -----------------------------------------------------------------------------
+    Muestra la fotografía grupal y los botones interactivos para cada integrante.
+=============================================================================-->
+<section class="Equipo" id="Equipo">
+
+    <!-- Fotografía grupal -->
+    <div class="grupo" id="grupo">
+        <img src="img/fotogrupalsinfondo.png" alt="Fotografía grupal del equipo" class="fotogrupo">
+    </div>
+
+    <!-- Botones de selección de miembros -->
+    <div class="miembros" id="miembros">
+        <div>
+            <button class="integrante" data-integrante="0">
+                <img src="img/Aleja.png" alt="Alejandra Guzmán" class="primerfotomiembro">
+                <p>Alejandra Guzmán</p>
+            </button>
+        </div>
+        <div>
+            <button class="integrante" data-integrante="1">
+                <img src="img/cattronicsflo.jpeg" alt="Julián Niño" class="primerfotomiembro">
+                <p>Julián Niño</p>
+            </button>
+        </div>
+        <div>
+            <button class="integrante" data-integrante="2">
+                <img src="img/Wendy.jpeg" alt="Wendy Ovalle" class="primerfotomiembro">
+                <p>Wendy Ovalle</p>
+            </button>
+        </div>
+        <div>
+            <button class="integrante" data-integrante="3">
+                <img src="img/Gabriela.png" alt="Gabriela Castillo" class="primerfotomiembro">
+                <p>Gabriela Castillo</p>
+            </button>
+        </div>
+        <div>
+            <button class="integrante" data-integrante="4">
+                <img src="img/David.jpeg" alt="David Báez" class="primerfotomiembro">
+                <p>David Báez</p>
+            </button>
+        </div>
+    </div>
+
+    <!-- Contenedor flotante / escenario para la presentación narrativa de cada integrante -->
+    <div class="presentacion-equipo" id="presentacionEquipo" aria-hidden="true">
+        <div class="escenario-equipo">
+            <button type="button" class="cerrar-presentacion" id="cerrarPresentacion">
+                ← Volver al equipo
+            </button>
+            <div class="escenas-equipo" id="escenasEquipo"></div>
+        </div>
+    </div>
+
+</section>
+
+<!--=============================================================================
+    SECCIÓN MERCHANDISING (TIENDA / PRODUCTOS)
+    -----------------------------------------------------------------------------
+    Catálogo de productos de la campaña ecológica (gorras, libretas, lápices, etc.).
+=============================================================================-->
+<section class="products Mercha" id="Mercha">
+    <div class="mercha-header">
+        <h2>Merchandising</h2>
+        <p class="mercha-subtitle">
+            Cada compra apoya directamente la conservación de la fauna y los ecosistemas de la Sabana Norte.
+        </p>
+    </div>
+
+    <div class="products-grid">
+        <!-- Producto 1: Bolsa de tela (Tote bag) -->
+        <article class="product">
+            <div class="product-media">
+                <img src="img/bolsamercha.png" alt="Tote bag de tela ecológica" loading="lazy">
+                <span class="product-tag">Fauna local</span>
+            </div>
+            <div class="product-info">
+                <h4>Tote bag</h4>
+                <p class="product-text">Lleva contigo la causa y apoya la conservación de la fauna local.</p>
+                <div class="rating" aria-label="Calificación de 5 de 5 estrellas">
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                </div>
+                <div class="price">
+                    <p class="current-price">$58.500</p>
+                </div>
+                <button class="btn-add" type="button" data-id="1">Agregar al carrito</button>
+            </div>
+        </article>
+
+        <!-- Producto 2: Libreta -->
+        <article class="product">
+            <div class="product-media">
+                <img src="img/Merchalibreta.jpeg" alt="Libreta ecológica sobre biodiversidad" loading="lazy">
+                <span class="product-tag">ODS 15</span>
+            </div>
+            <div class="product-info">
+                <h4>Libreta</h4>
+                <p class="product-text">Ideal para tus notas y apuntes sobre biodiversidad y ODS 15.</p>
+                <div class="rating" aria-label="Calificación de 5 de 5 estrellas">
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                </div>
+                <div class="price">
+                    <p class="current-price">$33.500</p>
+                </div>
+                <button class="btn-add" type="button" data-id="2">Agregar al carrito</button>
+            </div>
+        </article>
+
+        <!-- Producto 3: Carcasa para celular -->
+        <article class="product">
+            <div class="product-media">
+                <img src="img/celular .png" alt="Carcasa para celular con diseño ambiental" loading="lazy">
+                <span class="product-tag">Sabana Norte</span>
+            </div>
+            <div class="product-info">
+                <h4>Carcasa para celular</h4>
+                <p class="product-text">Protege tu teléfono mientras concientizas sobre la sabana norte.</p>
+                <div class="rating" aria-label="Calificación de 5 de 5 estrellas">
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                </div>
+                <div class="price">
+                    <p class="current-price">$42.000</p>
+                </div>
+                <button class="btn-add" type="button" data-id="3">Agregar al carrito</button>
+            </div>
+        </article>
+
+        <!-- Producto 4: Vaso térmico -->
+        <article class="product">
+            <div class="product-media">
+                <img src="img/vasomercha.jpg" alt="Vaso térmico reutilizable" loading="lazy">
+                <span class="product-tag">Reutilizable</span>
+            </div>
+            <div class="product-info">
+                <h4>Vaso térmico</h4>
+                <p class="product-text">Mantén tus bebidas favoritas a la temperatura ideal todos los días.</p>
+                <div class="rating" aria-label="Calificación de 5 de 5 estrellas">
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                </div>
+                <div class="price">
+                    <p class="current-price">$50.000</p>
+                </div>
+                <button class="btn-add" type="button" data-id="4">Agregar al carrito</button>
+            </div>
+        </article>
+
+        <!-- Producto 5: Gorra -->
+        <article class="product">
+            <div class="product-media">
+                <img src="img/gorramercha.jpeg" alt="Gorra de merchandising ambiental" loading="lazy">
+                <span class="product-tag">Edición causa</span>
+            </div>
+            <div class="product-info">
+                <h4>Gorra</h4>
+                <p class="product-text">Estilo y conciencia ambiental unidos para proteger nuestra fauna.</p>
+                <div class="rating" aria-label="Calificación de 5 de 5 estrellas">
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                    <i class="fa-solid fa-star icon-star" aria-hidden="true"></i>
+                </div>
+                <div class="price">
+                    <p class="current-price">$42.000</p>
+                </div>
+                <button class="btn-add" type="button" data-id="5">Agregar al carrito</button>
+            </div>
+        </article>
+    </div>
+</section>
+
+</main>
+
+<!--=============================================================================
+    PIE DE PÁGINA (FOOTER / CONTACTO)
+    -----------------------------------------------------------------------------
+    Contiene enlaces a redes sociales oficiales y el logotipo institucional en blanco.
+=============================================================================-->
+<footer id="Contacto">
+    <div class="redes">
+        <h3>Contactanos</h3>
+        <div class="redicon">
+            <!-- Enlace a canal de YouTube -->
+            <div class="rede">
+                <a href="https://youtube.com/@ellosnotienenvoz?si=5AjnfWzXns_1iFwt">
+                    <img src="https://img.icons8.com/?size=100&id=62852&format=png&color=FFFFFF" alt="YouTube" class="icons">
+                </a>
+            </div>
+            <!-- Enlace a perfil de Instagram -->
+            <div class="rede">
+                <a href="https://www.instagram.com/e_n_t_v?psln=MW9iZ3VjeWs2c2k0cA==">
+                    <img src="https://img.icons8.com/?size=100&id=59813&format=png&color=FFFFFF" alt="Instagram" class="icons">
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logotipo institucional del pie de página -->
+    <div class="imagenlogoblanco">
+        <img src="img/logos/ESTE SIIIIIIIIIIIIIIIIIII.png" alt="Logotipo blanco" class="logofooter">
+    </div>
+</footer>
+
+<!--=============================================================================
+    SCRIPTS DE JAVASCRIPT
+    -----------------------------------------------------------------------------
+    Se enlazan los controladores de comportamiento e interactividad del sitio.
+=============================================================================-->
+<script src="scripts/scripnav.js"></script>
+<script src="scripts/mercha.js"></script>
+<script src="scripts/mapa.js"></script>
+<script src="scripts/miembros.js"></script>
+
+</body>
+</html>

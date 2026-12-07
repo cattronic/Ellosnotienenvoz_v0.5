@@ -1,0 +1,497 @@
+/* ==========================================
+   1. VARIABLES Y CONFIGURACIÓN GLOBAL
+   ========================================== */
+:root {
+    --bordesbonitos: 39.681px;
+
+    --principal: #f5f4f0;      
+    --escomoazul: rgb(66, 88, 99);
+    --Unverdebienbonitoparalastarjetaspequeñas: rgb(28, 58, 32);
+    --Amarillopalosbordesdelastarjetas: rgb(242, 166, 59);
+    --colorrojozapato: rgb(126, 26, 25);
+}
+
+/* ==========================================
+   2. SECCIÓN PRINCIPAL DEL EQUIPO
+   ========================================== */
+.Equipo {
+    position: relative;
+    width: 90%;
+    margin: 30px auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    transition: box-shadow 0.4s ease;
+}
+
+/* ==========================================
+   3. FOTO / CONTENEDOR DE GRUPO
+   ========================================== */
+.grupo {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    height: 400px;
+
+    display: flex;
+    justify-content: center;
+
+    overflow: hidden;
+    border-radius: var(--bordesbonitos);
+    background-color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+
+    cursor: pointer;
+}
+
+.fotogrupo {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ==========================================
+   4. TARJETAS DE INTEGRANTES
+   ========================================== */
+.miembros {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        height 0.5s ease,
+        opacity 0.4s ease,
+        visibility 0.4s ease;
+}
+
+
+/* Estado abierto */
+.miembros.miembrosactivo {
+    height: 320px;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Cada tarjeta de integrante */
+.integrante {
+    padding: 1.2rem;
+    border-radius: 20px;
+
+    background-color: var(--principal);
+    color: var(--escomoazul);
+    font: inherit;
+    cursor: pointer;
+
+    transition:
+        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+
+        border: none;
+        border: solid 2px var(--escomoazul);
+}
+
+.integrante:hover {
+    transform: translateY(-6px);
+    background-color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    color: var(--principal);
+    box-shadow: 0 8px 20px rgba(28, 58, 32, 0.3);
+}
+
+.integrante:focus-visible {
+    outline: 3px solid var(--colorrojozapato);
+    outline-offset: 4px;
+}
+
+.primerfotomiembro{
+    border-radius: var(--bordesbonitos);
+
+    border: dashed 2px var(--Amarillopalosbordesdelastarjetas);;
+
+    height: 200px;
+}
+
+/* ==========================================
+   5. PRESENTACIÓN DE INTEGRANTES (SCROLL SECTION)
+   ========================================== */
+.presentacion-equipo {
+    display: none;
+    position: relative;
+    width: 100%;
+    align-self: stretch;
+}
+
+.presentacion-equipo.presentacion-activa {
+    display: block;
+}
+
+.escenario-equipo {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    min-height: 300px;
+    overflow: hidden;
+
+    background: var(--principal);
+    color: var(--bordesbonitos);
+}
+
+.escenas-equipo {
+    position: absolute;
+    inset: 0;
+}
+
+.escena-integrante {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4vw;
+    padding: 6%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.texto-integrante {
+    grid-column: 1;
+    grid-row: 1;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.texto-integrante h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    overflow-wrap: anywhere;
+    letter-spacing: -0.02em;
+}
+
+.rol-integrante {
+    color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.descripcion-integrante {
+    max-width: 40ch;
+    line-height: 1.7;
+    color: var(--escomoazul);
+}
+
+.imagen-integrante {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    height: 90vh;
+    min-height: 280px;
+    transform-origin: center right;
+    will-change: transform;
+}
+
+.imagen-integrante img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--bordesbonitos);
+
+}
+
+/* ==========================================
+   6. BOTÓN DE CIERRE
+   ========================================== */
+.cerrar-presentacion {
+    position: absolute;
+    z-index: 10;
+    top: 1.5rem;
+    left: 1.5rem;
+    padding: 0.8rem 1.2rem;
+    border: 1px solid var(--Amarillopalosbordesdelastarjetas);
+    border-radius: 999px;
+    color: var(--escomoazul);
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.cerrar-presentacion:hover {
+    background: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    transform: scale(1.05);
+}
+
+/* ==========================================
+   7. MEDIA QUERIES Y ACCESIBILIDAD
+   ========================================== */
+@media (max-width: 700px) {
+    .escena-integrante {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        gap: 1rem;
+        padding: 5rem 1.5rem 1.5rem;
+    }
+
+    .texto-integrante {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .imagen-integrante {
+        grid-column: 1;
+        grid-row: 2;
+        height: 48vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cerrar-presentacion,
+    .integrante,
+    .Equipo {
+        transition: none;
+    }
+}
+
+
+/* ==========================================
+   8. AJUSTES RESPONSIVE DEL EQUIPO
+   ========================================== */
+
+/* La sección principal */
+.Equipo {
+    width: 90%;
+    max-width: 1400px;
+    box-sizing: border-box;
+}
+
+/* Fotografía grupal */
+.grupo {
+    width: 100%;
+    height: clamp(220px, 35vw, 400px);
+}
+
+.fotogrupo {
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Tarjetas de integrantes */
+.miembros.miembrosactivo {
+    height: 320px;
+}
+
+.miembros > div {
+    min-width: 0;
+    flex: 1;
+}
+
+.integrante {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.primerfotomiembro {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Presentación individual */
+.escena-integrante {
+    min-width: 0;
+}
+
+.imagen-integrante {
+    min-width: 0;
+}
+
+/* ==========================================
+   TABLETS
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    .Equipo {
+        width: 94%;
+    }
+
+    .grupo {
+        height: clamp(220px, 45vw, 350px);
+    }
+
+    .miembros {
+        gap: 8px;
+    }
+
+    .integrante {
+        padding: 0.8rem;
+    }
+
+    .primerfotomiembro {
+        height: 150px;
+    }
+
+    .texto-integrante h2 {
+        font-size: clamp(1.8rem, 4vw, 3rem);
+    }
+
+    .descripcion-integrante {
+        font-size: 0.95rem;
+    }
+}
+
+/* ==========================================
+   CELULARES
+   ========================================== */
+
+@media (max-width: 700px) {
+
+    .Equipo {
+        width: 94%;
+        gap: 16px;
+    }
+
+    .grupo {
+        height: clamp(200px, 65vw, 320px);
+        border-radius: 24px;
+    }
+
+    /* Las cinco tarjetas pasan a una cuadrícula */
+    .miembros,
+    .miembros.miembrosactivo {
+        height: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        overflow: visible;
+    }
+
+    .miembros > div {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .integrante {
+        height: 100%;
+        padding: 0.7rem;
+        border-radius: 16px;
+    }
+
+    .integrante p {
+        font-size: 0.85rem;
+        overflow-wrap: anywhere;
+    }
+
+    .primerfotomiembro {
+        width: 100%;
+        height: clamp(110px, 35vw, 170px);
+        object-fit: cover;
+    }
+
+    /* Presentación individual */
+    .escenario-equipo {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 500px;
+    }
+
+    .escena-integrante {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        gap: 0.8rem;
+        padding: 5rem 1.2rem 1.2rem;
+        box-sizing: border-box;
+    }
+
+    .texto-integrante {
+        min-width: 0;
+    }
+
+    .texto-integrante h2 {
+        font-size: clamp(1.8rem, 8vw, 2.8rem);
+        margin-bottom: 0.6rem;
+    }
+
+    .rol-integrante {
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+    }
+
+    .descripcion-integrante {
+        max-width: 100%;
+        font-size: 0.88rem;
+        line-height: 1.5;
+    }
+
+    .imagen-integrante {
+        width: 100%;
+        height: 38vh;
+        height: 38dvh;
+        min-height: 160px;
+        max-height: 300px;
+    }
+
+    .imagen-integrante img {
+        border-radius: 20px;
+    }
+
+    .cerrar-presentacion {
+        top: 0.8rem;
+        left: 0.8rem;
+        padding: 0.65rem 0.9rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* ==========================================
+   CELULARES PEQUEÑOS
+   ========================================== */
+
+@media (max-width: 380px) {
+
+    .miembros,
+    .miembros.miembrosactivo {
+        gap: 8px;
+    }
+
+    .integrante {
+        padding: 0.5rem;
+    }
+
+    .integrante p {
+        font-size: 0.78rem;
+    }
+
+    .primerfotomiembro {
+        height: 110px;
+    }
+
+    .escena-integrante {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .descripcion-integrante {
+        font-size: 0.82rem;
+    }
+}

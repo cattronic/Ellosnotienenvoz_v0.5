@@ -1,0 +1,395 @@
+:root{
+    --bordesbonitos: 39.681px;
+
+    --principal: #f5f4f0;
+    --negro: rgb(1, 1, 1);
+    --escomoazul : rgb(66, 88, 99);
+    --Unverdebienbonitoparalastarjetaspequeñas: rgb(28, 58, 32);
+    --Amarillopalosbordesdelastarjetas: rgb(242, 166, 59);
+    --colorrojozapato: rgb(126, 26, 25);
+}
+
+/* ========================================
+   1. SECCIÓN ODS Y PROBLEMÁTICA
+======================================== */
+
+.ods-problematica {
+    width: 90%;
+    margin-top: 20px;
+    padding: 10px;
+
+    border-radius: var(--bordesbonitos);
+    border: dashed 2px var(--Amarillopalosbordesdelastarjetas);
+
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+
+    scroll-margin-top: 100px;
+}
+
+
+/* ========================================
+   2. COLUMNAS PRINCIPALES
+======================================== */
+
+.Karenpaga {
+    flex: 1;
+    min-width: 0;
+    margin: 10px;
+}
+
+
+/* ========================================
+   3. BLOQUE ODS
+======================================== */
+
+.ods {
+    width: 100%;
+    min-height: 300px;
+
+    display: flex;
+    align-items: stretch;
+    gap: 15px;
+
+    background-color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    color: var(--principal);
+
+    border-radius: var(--bordesbonitos);
+    overflow: hidden;
+}
+
+.ods img {
+    width: 38%;
+    min-width: 0;
+    height: auto;
+
+    object-fit: cover;
+
+    border-radius: var(--bordesbonitos);
+    border: dashed 2px var(--Amarillopalosbordesdelastarjetas);
+
+    margin: 5px;
+}
+
+.definición {
+    flex: 1;
+    min-width: 0;
+
+    padding: 20px 15px 20px 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+
+h2 {
+    color: var(--Amarillopalosbordesdelastarjetas);
+}
+
+h3 {
+    color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+}
+
+
+/* ========================================
+   4. LISTA DE METAS ODS
+======================================== */
+
+.listaods {
+    margin: 40px 20px 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.listaods h3 {
+    color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+}
+
+.listaods ul {
+    padding-left: 20px;
+}
+
+.listaods li {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   5. BLOQUE DE PROBLEMÁTICA
+======================================== */
+
+.listaproblemáticaprincipal {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin: 10px 0 25px;
+}
+
+.imgproblemática {
+    width: 45%;
+    min-width: 0;
+    height: 230px;
+
+    object-fit: cover;
+
+    padding: 5px;
+
+    border-radius: var(--bordesbonitos);
+    border: dashed 2px var(--Amarillopalosbordesdelastarjetas);
+}
+
+.listaproblemática {
+    flex: 1;
+    min-width: 0;
+
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    line-height: 1.4;
+}
+
+
+/* ========================================
+   6. TARJETA DE TEXTO
+======================================== */
+
+.problematica {
+    width: 100%;
+    min-height: 300px;
+
+    display: flex;
+    align-items: center;
+
+    background-color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    color: var(--principal);
+
+    border-radius: var(--bordesbonitos);
+}
+
+.gisselmuere {
+    width: 80%;
+    margin: auto;
+    padding: 20px;
+
+    border-radius: var(--bordesbonitos);
+    border: dashed 2px var(--Amarillopalosbordesdelastarjetas);
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   7. TABLETS
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .ods-problematica {
+        width: 95%;
+        gap: 10px;
+        padding: 5px;
+    }
+
+    .Karenpaga {
+        margin: 8px;
+    }
+
+    .ods {
+        min-height: 280px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 3px;
+    }
+
+    .ods img {
+        width: 400px;
+        height: 100%;
+    }
+
+    .definición {
+        padding: 15px 10px 15px 0;
+        gap: 12px;
+    }
+
+    .definición h2 {
+        font-size: 22px;
+    }
+
+    .listaods {
+        margin: 30px 10px 15px;
+    }
+
+    .listaproblemáticaprincipal {
+        gap: 10px;
+    }
+
+    .imgproblemática {
+        height: 200px;
+    }
+
+    .listaproblemática {
+        font-size: 13px;
+    }
+
+    .problematica {
+        min-height: 280px;
+    }
+
+    .gisselmuere {
+        width: 90%;
+        padding: 15px;
+    }
+
+}
+
+
+/* ========================================
+   8. MÓVILES Y TABLETS PEQUEÑAS
+======================================== */
+
+@media (max-width: 768px) {
+
+    .ods-problematica {
+        width: 95%;
+
+        flex-direction: column;
+        gap: 10px;
+
+        padding: 10px;
+    }
+
+    .Karenpaga {
+        width: auto;
+        flex: none;
+        margin: 5px;
+    }
+
+    /* Tarjeta ODS */
+
+    .ods {
+        min-height: 220px;
+        height: auto;
+
+        gap: 10px;
+    }
+
+    .ods img {
+        width: 35%;
+        min-height: 200px;
+        object-fit: cover;
+    }
+
+    .definición {
+        padding: 15px 10px 15px 0;
+        gap: 12px;
+    }
+
+    .definición h2 {
+        font-size: 23px;
+    }
+
+    .definición p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    /* Lista ODS */
+
+    .listaods {
+        margin: 25px 15px;
+    }
+
+    .listaods li {
+        font-size: 14px;
+    }
+
+    /* Problemática local */
+
+    .listaproblemáticaprincipal {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .imgproblemática {
+        width: 100%;
+        height: 230px;
+    }
+
+    .listaproblemática {
+        font-size: 14px;
+        margin: 0 10px;
+    }
+
+    /* Tarjeta problemática */
+
+    .problematica {
+        min-height: 250px;
+        padding: 15px 0;
+    }
+
+    .gisselmuere {
+        width: 90%;
+        padding: 20px;
+    }
+
+}
+
+
+/* ========================================
+   9. MÓVILES PEQUEÑOS
+======================================== */
+
+@media (max-width: 380px) {
+
+    .ods {
+        flex-direction: column;
+        align-items: center;
+        padding: 10px;
+    }
+
+    .ods img {
+        width: 100%;
+        height: 180px;
+        min-height: 0;
+
+        margin: 0;
+    }
+
+    .definición {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .definición h2 {
+        font-size: 21px;
+    }
+
+    .listaods {
+        margin: 20px 10px;
+    }
+
+    .imgproblemática {
+        height: 190px;
+    }
+
+    .gisselmuere {
+        width: 95%;
+        padding: 15px;
+    }
+
+}

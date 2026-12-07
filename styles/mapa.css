@@ -1,0 +1,517 @@
+:root {
+    --bordesbonitos: 39.681px;
+
+    --principal: #f5f4f0;
+    --negro: rgb(1, 1, 1);
+    --escomoazul: rgb(66, 88, 99);
+    --Unverdebienbonitoparalastarjetaspequeñas: rgb(28, 58, 32);
+    --Amarillopalosbordesdelastarjetas: rgb(242, 166, 59);
+    --colorrojozapato: rgb(126, 26, 25);
+}
+
+.pagina-biodiversidad{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    margin-bottom: 40px;
+}
+
+.mapa{
+    width: 100%;
+}
+.encabezado h1{
+    color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+}
+
+.barra-mapa {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    flex-wrap: wrap;
+
+    margin-top: 40px;
+    margin-bottom: 10px;
+
+    width: 100%;
+}
+
+
+.barra-mapa h2 {
+    font-family: Manrope, sans-serif;
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+}
+
+.barra-mapa p {
+    margin: 4px 0 0;
+    color: var(--escomoazul);
+    font-size: .9rem;
+}
+
+.leyenda {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--escomoazul);
+    font-size: .82rem;
+}
+
+.punto-leyenda {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--bordesbonitos);
+    display: inline-block;
+}
+
+.punto-leyenda.especie {
+    background: var(--Unverdebienbonitoparalastarjetaspequeñas);
+}
+
+.punto-leyenda.ciudadano {
+    background: var(--Amarillopalosbordesdelastarjetas);
+    margin-left: 10px;
+}
+
+#impacto .mapa {
+    position: relative;
+    width: 1000px;
+    height: min(65vw, 600px);
+    min-height: 360px;
+    border-radius: var(--bordesbonitos);
+    
+
+    border: 1px solid var(--Amarillopalosbordesdelastarjetas);
+    box-shadow: 0 14px 40px rgba(16, 43, 29, .12);
+    cursor: crosshair;
+}
+
+#impacto .imagenMapa {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    pointer-events: none;
+
+    border-radius: var(--bordesbonitos);
+}
+
+.aviso-mapa {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    
+    transform: translate(-50%, -50%);
+    z-index: 2000;
+    max-width: 85%;
+    padding: 14px 18px;
+    text-align: center;
+    border: 1px dashed var(--Unverdebienbonitoparalastarjetaspequeñas);
+    border-radius: var(--bordesbonitos);
+    background: var(--principal);
+    color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    pointer-events: none;
+}
+
+.mapa-sin-imagen .aviso-mapa {
+    display: block;
+}
+
+#impacto .punto {
+    position: absolute;
+    z-index: 2;
+    transform: translate(-50%, -50%);
+    width: 52px;
+    height: 52px;
+    border: 3px solid var(--principal);
+    border-radius: var(--bordesbonitos);
+    background: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    color: var(--principal);
+    font-size: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(12, 37, 20, .28);
+    transition: transform .18s, box-shadow .18s;
+}
+
+#impacto .punto:hover,
+#impacto .punto:focus-visible {
+    transform: translate(-50%, -50%) scale(1.12);
+    box-shadow: 0 0 0 5px rgba(242, 166, 59, .35), 0 8px 24px rgba(12, 37, 20, .25);
+    outline: none;
+}
+
+#impacto .punto.usuario {
+    background: var(--Amarillopalosbordesdelastarjetas);
+    color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    font-size: 21px;
+}
+
+.ayuda-mapa {
+    color: var(--escomoazul);
+    font-size: .9rem;
+    margin: 14px 0 0;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(4, 17, 9, .72);
+    backdrop-filter: blur(5px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal-overlay.activo {
+    display: flex;
+}
+
+.modal-card {
+    position: relative;
+    width: min(650px, 100%);
+    max-height: min(90vh, 900px);
+    overflow: auto;
+    background: var(--principal);
+    border-radius: var(--bordesbonitos);
+    box-shadow: 0 14px 40px rgba(16, 43, 29, .15);
+    border: 2px solid var(--Amarillopalosbordesdelastarjetas);
+    animation: entrar .2s ease;
+}
+
+.modal-imagen {
+    display: block;
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    background: #c5d8b5;
+}
+
+.modal-contenido {
+    padding: 28px;
+}
+
+.modal-cerrar {
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: var(--bordesbonitos);
+    background: rgba(255, 253, 248, .94);
+    color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 3px 12px #0002;
+}
+
+.modal-badge {
+    display: inline-block;
+    background: #c5d8b5;
+    color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    padding: 5px 10px;
+    border-radius: var(--bordesbonitos);
+    font-size: .75rem;
+    font-weight: 800;
+}
+
+.modal-badge.peligro {
+    background: #f8d9d2;
+    color: var(--colorrojozapato);
+}
+
+.modal-badge.vulnerable {
+    background: #f9e7b6;
+    color: #775311;
+}
+
+.modal-badge.reporte {
+    background: #f3e4a8;
+    color: #5f4a08;
+}
+
+.modal-contenido h2 {
+    font-family: Manrope, sans-serif;
+    color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    font-size: 1.8rem;
+    line-height: 1.15;
+    margin: 12px 0 4px;
+}
+
+.cientifico {
+    font-style: italic;
+    color: var(--escomoazul);
+    margin: 0 0 18px;
+}
+
+.modal-contenido p {
+    color: var(--negro);
+}
+
+.modal-info-box {
+    padding: 14px 16px;
+    margin-top: 12px;
+    border: 1px solid var(--Amarillopalosbordesdelastarjetas);
+    border-radius: var(--bordesbonitos);
+    background: white;
+}
+
+.modal-info-box h3 {
+    font-size: .85rem;
+    color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    margin: 0 0 5px;
+}
+
+.modal-info-box p {
+    margin: 0;
+}
+
+.formulario {
+    width: min(560px, 100%);
+}
+
+.formulario .modal-contenido {
+    padding-top: 38px;
+}
+
+.formulario label {
+    display: block;
+    font-weight: 700;
+    font-size: .9rem;
+    margin: 18px 0 7px;
+    color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+}
+
+.formulario textarea,
+.formulario input[type=file] {
+    width: 100%;
+    font: inherit;
+    border: 1px solid var(--escomoazul);
+    border-radius: var(--bordesbonitos);
+    padding: 12px;
+    background: white;
+    color: var(--negro);
+}
+
+.formulario textarea:focus,
+.formulario input:focus {
+    outline: 2px solid var(--Amarillopalosbordesdelastarjetas);
+    outline-offset: 1px;
+}
+
+.acciones-formulario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.btn-principal,
+.btn-secundario,
+.btn-eliminar {
+    border: 0;
+    border-radius: var(--bordesbonitos);
+    padding: 11px 16px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-principal {
+    background: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    color: var(--principal);
+}
+
+.btn-secundario {
+    background: #e9eee7;
+    color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+}
+
+.btn-eliminar {
+    margin-top: 20px;
+    background: #f8dfdc;
+    color: var(--colorrojozapato);
+}
+
+.nota-privacidad {
+    font-size: .78rem;
+    color: var(--escomoazul) !important;
+    margin-bottom: 0;
+}
+
+#impacto .punto {
+    overflow: hidden;
+}
+
+#impacto .punto img {
+    width: 72%;
+    height: 72%;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+}
+
+@keyframes entrar {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(.99);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =================================
+   AJUSTES RESPONSIVE DEL MAPA
+   ================================= */
+
+/* Escritorio y pantallas medianas */
+
+#impacto .mapa {
+    width: 100%;
+    max-width: 1000px;
+    box-sizing: border-box;
+}
+
+#impacto .imagenMapa {
+    border-radius: inherit;
+}
+
+/* Marcadores adaptables */
+
+#impacto .punto {
+    width: clamp(36px, 5vw, 52px);
+    height: clamp(36px, 5vw, 52px);
+    font-size: clamp(17px, 2.5vw, 25px);
+}
+
+/* Tablets */
+
+@media (max-width: 1024px) {
+
+    .pagina-biodiversidad {
+        padding: 0 3%;
+        box-sizing: border-box;
+    }
+
+    #impacto .mapa {
+        width: 100%;
+        height: 55vw;
+        min-height: 340px;
+        max-height: 600px;
+    }
+
+}
+
+/* Móviles */
+
+@media (max-width: 768px) {
+
+    .pagina-biodiversidad {
+        padding: 0 4%;
+        box-sizing: border-box;
+    }
+
+    .encabezado {
+        text-align: center;
+    }
+
+    .encabezado h1 {
+        font-size: clamp(1.8rem, 7vw, 2.5rem);
+    }
+
+    .barra-mapa {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    #impacto .mapa {
+        width: 100%;
+        height: min(130vw, 620px);
+        min-height: 420px;
+    }
+
+    #impacto .punto {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    .ayuda-mapa {
+        line-height: 1.5;
+    }
+
+    /* Modales */
+
+    .modal-overlay {
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    .modal-card {
+        width: 100%;
+        max-height: 90dvh;
+    }
+
+    .modal-imagen {
+        height: 220px;
+    }
+
+    .modal-contenido {
+        padding: 20px;
+    }
+
+    .acciones-formulario {
+        flex-direction: column-reverse;
+    }
+
+    .acciones-formulario button {
+        width: 100%;
+    }
+
+}
+
+/* Móviles pequeños */
+
+@media (max-width: 380px) {
+
+    #impacto .mapa {
+        min-height: 380px;
+    }
+
+    #impacto .punto {
+        width: 33px;
+        height: 33px;
+        font-size: 16px;
+    }
+
+    .modal-contenido {
+        padding: 16px;
+    }
+
+    .modal-imagen {
+        height: 180px;
+    }
+
+}

@@ -1,0 +1,116 @@
+:root {
+    --bordesbonitos: 39.681px;
+
+    --principal: #f5f4f0;
+    --negro: rgb(1, 1, 1);
+    --escomoazul: rgb(66, 88, 99);
+    --Unverdebienbonitoparalastarjetaspequeñas: rgb(28, 58, 32);
+    --Amarillopalosbordesdelastarjetas: rgb(242, 166, 59);
+    --colorrojozapato: rgb(126, 26, 25);
+}
+
+#Contacto {
+    width: 100%;
+    /* Ajustamos el alto automático para que no quede forzado y responda bien en móviles */
+    min-height: 250px;
+    padding: 40px 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 40px;
+
+    /* Usamos el verde bonito para el fondo principal del footer */
+    background-color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    /* Aplicamos tu variable de borde superior/general */
+    border-top: 4px solid var(--Amarillopalosbordesdelastarjetas);
+}
+
+.logofooter {
+    width: 150px;
+    height: auto;
+    /* Un pequeño brillo o transición limpia */
+    filter: drop-shadow(0px 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+#Contacto h3 {
+    color: var(--Amarillopalosbordesdelastarjetas);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.redes {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    /* Eliminamos el borde rojo de prueba (border: solid 2px red) */
+    border: none;
+
+    height: auto;
+    width: auto;
+    flex: 1;
+}
+
+.redicon {
+    font-size: 10px;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px; /* Añade separación limpia y moderna entre íconos */
+}
+
+.rede {
+    /* Contenedor circular elegante para los iconos usando colores de tu root */
+    background-color: var(--escomoazul);
+    border: 2px solid var(--Amarillopalosbordesdelastarjetas);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.rede:hover {
+    transform: scale(1.1);
+    background-color: var(--colorrojozapato);
+}
+
+.rede img {
+    width: 26px; /* Ajuste proporcional del ícono dentro de su contenedor */
+    height: 26px;
+}
+
+.imagenlogoblanco {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex: 1;
+}
+
+@media (max-width: 500px) {
+    #Contacto {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .redicon {
+        justify-content: center;
+    }
+
+    .imagenlogoblanco {
+        display: none;
+    }
+    
+
+}
