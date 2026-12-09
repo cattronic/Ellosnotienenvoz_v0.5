@@ -1,10 +1,10 @@
 /* ==========================================
-   1. VARIABLES Y CONFIGURACIÓN GLOBAL
+1. VARIABLES Y CONFIGURACIÓN GLOBAL
    ========================================== */
 :root {
     --bordesbonitos: 39.681px;
 
-    --principal: #f5f4f0;      
+    --principal: #f5f4f0;
     --escomoazul: rgb(66, 88, 99);
     --Unverdebienbonitoparalastarjetaspequeñas: rgb(28, 58, 32);
     --Amarillopalosbordesdelastarjetas: rgb(242, 166, 59);
@@ -12,12 +12,14 @@
 }
 
 /* ==========================================
-   2. SECCIÓN PRINCIPAL DEL EQUIPO
+2. SECCIÓN PRINCIPAL DEL EQUIPO
    ========================================== */
 .Equipo {
     position: relative;
     width: 90%;
+    max-width: 1400px;
     margin: 30px auto;
+    box-sizing: border-box;
 
     display: flex;
     flex-direction: column;
@@ -28,34 +30,34 @@
 }
 
 /* ==========================================
-   3. FOTO / CONTENEDOR DE GRUPO
+3. FOTO / CONTENEDOR DE GRUPO
    ========================================== */
 .grupo {
     position: relative;
     z-index: 2;
 
     width: 100%;
-    height: 400px;
+    height: clamp(380px, 58vw, 680px);
 
     display: flex;
     justify-content: center;
 
     overflow: hidden;
     border-radius: var(--bordesbonitos);
-    background-color: var(--Unverdebienbonitoparalastarjetaspequeñas);
-
     cursor: pointer;
 }
 
 .fotogrupo {
-    width: auto;
-    max-width: 100%;
+    width: 100%;
     height: 100%;
-    object-fit: contain;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transform: scale(1.12);
 }
 
 /* ==========================================
-   4. TARJETAS DE INTEGRANTES
+4. TARJETAS DE INTEGRANTES
    ========================================== */
 .miembros {
     position: relative;
@@ -79,7 +81,6 @@
         visibility 0.4s ease;
 }
 
-
 /* Estado abierto */
 .miembros.miembrosactivo {
     height: 320px;
@@ -89,8 +90,10 @@
 
 /* Cada tarjeta de integrante */
 .integrante {
+    width: 100%;
     padding: 1.2rem;
     border-radius: 20px;
+    box-sizing: border-box;
 
     background-color: var(--principal);
     color: var(--escomoazul);
@@ -103,8 +106,7 @@
         color 0.3s ease,
         box-shadow 0.3s ease;
 
-        border: none;
-        border: solid 2px var(--escomoazul);
+    border: solid 2px var(--escomoazul);
 }
 
 .integrante:hover {
@@ -119,16 +121,19 @@
     outline-offset: 4px;
 }
 
-.primerfotomiembro{
-    border-radius: var(--bordesbonitos);
-
-    border: dashed 2px var(--Amarillopalosbordesdelastarjetas);;
-
+.primerfotomiembro {
+    display: block;
+    width: 100%;
+    max-width: 100%;
     height: 200px;
+    border-radius: var(--bordesbonitos);
+    border: dashed 2px var(--Amarillopalosbordesdelastarjetas);
+    object-fit: cover;
+    object-position: top center;
 }
 
 /* ==========================================
-   5. PRESENTACIÓN DE INTEGRANTES (SCROLL SECTION)
+5. PRESENTACIÓN DE INTEGRANTES (SCROLL SECTION)
    ========================================== */
 .presentacion-equipo {
     display: none;
@@ -150,7 +155,7 @@
     overflow: hidden;
 
     background: var(--principal);
-    color: var(--bordesbonitos);
+    color: var(--escomoazul);
 }
 
 .escenas-equipo {
@@ -166,6 +171,7 @@
     align-items: center;
     gap: 4vw;
     padding: 6%;
+    min-width: 0;
     opacity: 0;
     pointer-events: none;
 }
@@ -204,6 +210,7 @@
     width: 100%;
     height: 90vh;
     min-height: 280px;
+    min-width: 0;
     transform-origin: center right;
     will-change: transform;
 }
@@ -213,12 +220,12 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top center;
     border-radius: var(--bordesbonitos);
-
 }
 
 /* ==========================================
-   6. BOTÓN DE CIERRE
+6. BOTÓN DE CIERRE
    ========================================== */
 .cerrar-presentacion {
     position: absolute;
@@ -228,101 +235,38 @@
     padding: 0.8rem 1.2rem;
     border: 1px solid var(--Amarillopalosbordesdelastarjetas);
     border-radius: 999px;
+    background: var(--principal);
     color: var(--escomoazul);
     cursor: pointer;
     font-weight: 500;
-    transition: background 0.3s ease, transform 0.2s ease;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
 }
 
 .cerrar-presentacion:hover {
     background: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    color: var(--principal);
     transform: scale(1.05);
 }
 
 /* ==========================================
-   7. MEDIA QUERIES Y ACCESIBILIDAD
+7. MEDIA QUERIES Y ACCESIBILIDAD
    ========================================== */
-@media (max-width: 700px) {
-    .escena-integrante {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr;
-        gap: 1rem;
-        padding: 5rem 1.5rem 1.5rem;
-    }
-
-    .texto-integrante {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
-    .imagen-integrante {
-        grid-column: 1;
-        grid-row: 2;
-        height: 48vh;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .cerrar-presentacion,
     .integrante,
-    .Equipo {
+    .Equipo,
+    .miembros {
         transition: none;
     }
 }
 
-
 /* ==========================================
-   8. AJUSTES RESPONSIVE DEL EQUIPO
+8. AJUSTES RESPONSIVE DEL EQUIPO
    ========================================== */
-
-/* La sección principal */
-.Equipo {
-    width: 90%;
-    max-width: 1400px;
-    box-sizing: border-box;
-}
-
-/* Fotografía grupal */
-.grupo {
-    width: 100%;
-    height: clamp(220px, 35vw, 400px);
-}
-
-.fotogrupo {
-    max-width: 100%;
-    object-fit: contain;
-}
-
-/* Tarjetas de integrantes */
-.miembros.miembrosactivo {
-    height: 320px;
-}
 
 .miembros > div {
     min-width: 0;
     flex: 1;
-}
-
-.integrante {
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.primerfotomiembro {
-    display: block;
-    max-width: 100%;
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-}
-
-/* Presentación individual */
-.escena-integrante {
-    min-width: 0;
-}
-
-.imagen-integrante {
-    min-width: 0;
 }
 
 /* ==========================================
@@ -330,13 +274,12 @@
    ========================================== */
 
 @media (max-width: 900px) {
-
     .Equipo {
         width: 94%;
     }
 
     .grupo {
-        height: clamp(220px, 45vw, 350px);
+        height: clamp(320px, 52vw, 540px);
     }
 
     .miembros {
@@ -365,24 +308,32 @@
    ========================================== */
 
 @media (max-width: 700px) {
-
     .Equipo {
         width: 94%;
         gap: 16px;
     }
 
     .grupo {
-        height: clamp(200px, 65vw, 320px);
+        height: clamp(280px, 72vw, 440px);
         border-radius: 24px;
     }
 
-    /* Las cinco tarjetas pasan a una cuadrícula */
-    .miembros,
-    .miembros.miembrosactivo {
-        height: auto;
+    /* Cerrado: oculto y sin ocupar espacio vertical */
+    .miembros {
+        height: 0;
+        opacity: 0;
+        visibility: hidden;
+        overflow: hidden;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
+    }
+
+    /* Abierto en celular: cuadrícula visible */
+    .miembros.miembrosactivo {
+        height: auto;
+        opacity: 1;
+        visibility: visible;
         overflow: visible;
     }
 
@@ -393,19 +344,25 @@
 
     .integrante {
         height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 8px;
         padding: 0.7rem;
         border-radius: 16px;
     }
 
     .integrante p {
+        margin: 0;
         font-size: 0.85rem;
         overflow-wrap: anywhere;
     }
 
     .primerfotomiembro {
         width: 100%;
-        height: clamp(110px, 35vw, 170px);
+        height: clamp(140px, 42vw, 190px);
         object-fit: cover;
+        object-position: top center;
     }
 
     /* Presentación individual */
@@ -424,6 +381,8 @@
     }
 
     .texto-integrante {
+        grid-column: 1;
+        grid-row: 1;
         min-width: 0;
     }
 
@@ -444,6 +403,8 @@
     }
 
     .imagen-integrante {
+        grid-column: 1;
+        grid-row: 2;
         width: 100%;
         height: 38vh;
         height: 38dvh;
@@ -468,7 +429,6 @@
    ========================================== */
 
 @media (max-width: 380px) {
-
     .miembros,
     .miembros.miembrosactivo {
         gap: 8px;
@@ -483,7 +443,7 @@
     }
 
     .primerfotomiembro {
-        height: 110px;
+        height: 130px;
     }
 
     .escena-integrante {
