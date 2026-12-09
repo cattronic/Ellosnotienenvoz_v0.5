@@ -304,6 +304,13 @@
   .contenedor-paloma:active img {
     transform: scale(0.95);
   }
+
+/* Ocultar en PC / pantallas anchas (se muestra solo en celular) */
+@media (min-width: 769px) {
+  .contenedor-paloma {
+    display: none;
+  }
+}
 </style>
 
 <div class="contenedor-paloma" id="cajaPaloma">
