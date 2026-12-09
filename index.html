@@ -281,7 +281,51 @@
   </div>
 
     <div>
-        <img src="" alt="Palomo" class="palomo" id="malparido">
+        <style>
+  .contenedor-paloma {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 300px; /* Ajusta el ancho según necesites */
+    height: 300px; /* Ajusta el alto según necesites */
+    overflow: hidden;
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .contenedor-paloma img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+  }
+
+  .contenedor-paloma:active img {
+    transform: scale(0.95);
+  }
+</style>
+
+<div class="contenedor-paloma" id="cajaPaloma">
+  <img id="imgPaloma" src="img/palomomlprido/palomauno.png" alt="Paloma">
+</div>
+
+<script>
+  const rutas = [
+    "img/palomomlprido/palomauno.png",
+    "img/palomomlprido/palomados.png",
+    "img/palomomlprido/palomatres.png"
+  ];
+
+  let indiceActual = 0;
+  const caja = document.getElementById("cajaPaloma");
+  const imagen = document.getElementById("imgPaloma");
+
+  caja.addEventListener("click", () => {
+    indiceActual = (indiceActual + 1) % rutas.length;
+    imagen.src = rutas[indiceActual];
+  });
+</script>
     </div>
 </section>
 
