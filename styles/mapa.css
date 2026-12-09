@@ -9,37 +9,49 @@
     --colorrojozapato: rgb(126, 26, 25);
 }
 
-.pagina-biodiversidad{
+.pagina-biodiversidad {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     width: 100%;
-
+    padding: 0 3vw;
     margin-bottom: 40px;
+    box-sizing: border-box;
 }
 
-.mapa{
-    width: 100%;
+.encabezado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 800px;
+    gap: 5px;
 }
-.encabezado h1{
+
+.encabezado h1 {
     color: var(--Unverdebienbonitoparalastarjetaspequeñas);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin: 0;
+}
+
+/* Contenedor principal que limita el ancho para no tocar los bordes */
+#impacto {
+    width: 100%;
+    max-width: 1380px;
+    margin: 0 auto;
 }
 
 .barra-mapa {
     display: flex;
     justify-content: space-between;
-    align-items: end;
+    align-items: flex-end;
     gap: 20px;
     flex-wrap: wrap;
-
     margin-top: 40px;
-    margin-bottom: 10px;
-
+    margin-bottom: 12px;
     width: 100%;
 }
-
 
 .barra-mapa h2 {
     font-family: Manrope, sans-serif;
@@ -78,17 +90,17 @@
     margin-left: 10px;
 }
 
+/* Mapa más largo (ancho) manteniendo margen lateral */
 #impacto .mapa {
     position: relative;
-    width: 1000px;
-    height: min(65vw, 600px);
-    min-height: 360px;
+    width: 100%;
+    height: clamp(380px, 52vw, 720px);
     border-radius: var(--bordesbonitos);
-    
-
     border: 1px solid var(--Amarillopalosbordesdelastarjetas);
     box-shadow: 0 14px 40px rgba(16, 43, 29, .12);
     cursor: crosshair;
+    overflow: hidden;
+    box-sizing: border-box;
 }
 
 #impacto .imagenMapa {
@@ -100,8 +112,7 @@
     object-position: center;
     display: block;
     pointer-events: none;
-
-    border-radius: var(--bordesbonitos);
+    border-radius: inherit;
 }
 
 .aviso-mapa {
@@ -109,7 +120,6 @@
     position: absolute;
     left: 50%;
     top: 50%;
-    
     transform: translate(-50%, -50%);
     z-index: 2000;
     max-width: 85%;
@@ -126,23 +136,33 @@
     display: block;
 }
 
+/* Marcadores unificados y adaptables */
 #impacto .punto {
     position: absolute;
     z-index: 2;
     transform: translate(-50%, -50%);
-    width: 52px;
-    height: 52px;
+    width: clamp(34px, 3.8vw, 52px);
+    height: clamp(34px, 3.8vw, 52px);
     border: 3px solid var(--principal);
     border-radius: var(--bordesbonitos);
     background: var(--Unverdebienbonitoparalastarjetaspequeñas);
     color: var(--principal);
-    font-size: 25px;
+    font-size: clamp(16px, 2vw, 25px);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    overflow: hidden;
     box-shadow: 0 5px 18px rgba(12, 37, 20, .28);
     transition: transform .18s, box-shadow .18s;
+}
+
+#impacto .punto img {
+    width: 72%;
+    height: 72%;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
 }
 
 #impacto .punto:hover,
@@ -155,14 +175,19 @@
 #impacto .punto.usuario {
     background: var(--Amarillopalosbordesdelastarjetas);
     color: var(--Unverdebienbonitoparalastarjetaspequeñas);
-    font-size: 21px;
+    font-size: clamp(15px, 1.8vw, 21px);
 }
 
 .ayuda-mapa {
     color: var(--escomoazul);
     font-size: .9rem;
     margin: 14px 0 0;
+    line-height: 1.5;
 }
+
+/* =================================
+   MODALES Y FORMULARIO
+   ================================= */
 
 .modal-overlay {
     position: fixed;
@@ -175,6 +200,7 @@
     align-items: center;
     padding: 20px;
     overflow-y: auto;
+    box-sizing: border-box;
 }
 
 .modal-overlay.activo {
@@ -184,7 +210,7 @@
 .modal-card {
     position: relative;
     width: min(650px, 100%);
-    max-height: min(90vh, 900px);
+    max-height: min(90dvh, 900px);
     overflow: auto;
     background: var(--principal);
     border-radius: var(--bordesbonitos);
@@ -196,7 +222,7 @@
 .modal-imagen {
     display: block;
     width: 100%;
-    height: 380px;
+    height: 360px;
     object-fit: cover;
     background: #c5d8b5;
 }
@@ -308,6 +334,7 @@
     padding: 12px;
     background: white;
     color: var(--negro);
+    box-sizing: border-box;
 }
 
 .formulario textarea:focus,
@@ -356,18 +383,6 @@
     margin-bottom: 0;
 }
 
-#impacto .punto {
-    overflow: hidden;
-}
-
-#impacto .punto img {
-    width: 72%;
-    height: 72%;
-    object-fit: contain;
-    display: block;
-    pointer-events: none;
-}
-
 @keyframes entrar {
     from {
         opacity: 0;
@@ -379,64 +394,13 @@
     }
 }
 
-
 /* =================================
-   AJUSTES RESPONSIVE DEL MAPA
+   RESPONSIVE
    ================================= */
 
-/* Escritorio y pantallas medianas */
-
-#impacto .mapa {
-    width: 100%;
-    max-width: 1000px;
-    box-sizing: border-box;
-}
-
-#impacto .imagenMapa {
-    border-radius: inherit;
-}
-
-/* Marcadores adaptables */
-
-#impacto .punto {
-    width: clamp(36px, 5vw, 52px);
-    height: clamp(36px, 5vw, 52px);
-    font-size: clamp(17px, 2.5vw, 25px);
-}
-
-/* Tablets */
-
-@media (max-width: 1024px) {
-
-    .pagina-biodiversidad {
-        padding: 0 3%;
-        box-sizing: border-box;
-    }
-
-    #impacto .mapa {
-        width: 100%;
-        height: 55vw;
-        min-height: 340px;
-        max-height: 600px;
-    }
-
-}
-
-/* Móviles */
-
 @media (max-width: 768px) {
-
     .pagina-biodiversidad {
-        padding: 0 4%;
-        box-sizing: border-box;
-    }
-
-    .encabezado {
-        text-align: center;
-    }
-
-    .encabezado h1 {
-        font-size: clamp(1.8rem, 7vw, 2.5rem);
+        padding: 0 4vw;
     }
 
     .barra-mapa {
@@ -447,31 +411,11 @@
     }
 
     #impacto .mapa {
-        width: 100%;
-        height: min(130vw, 620px);
-        min-height: 420px;
+        height: clamp(360px, 75vw, 520px);
     }
-
-    #impacto .punto {
-        width: 38px;
-        height: 38px;
-        font-size: 18px;
-    }
-
-    .ayuda-mapa {
-        line-height: 1.5;
-    }
-
-    /* Modales */
 
     .modal-overlay {
         padding: 12px;
-        box-sizing: border-box;
-    }
-
-    .modal-card {
-        width: 100%;
-        max-height: 90dvh;
     }
 
     .modal-imagen {
@@ -489,21 +433,17 @@
     .acciones-formulario button {
         width: 100%;
     }
-
 }
 
-/* Móviles pequeños */
-
 @media (max-width: 380px) {
-
     #impacto .mapa {
-        min-height: 380px;
+        height: 340px;
     }
 
     #impacto .punto {
-        width: 33px;
-        height: 33px;
-        font-size: 16px;
+        width: 30px;
+        height: 30px;
+        font-size: 15px;
     }
 
     .modal-contenido {
@@ -513,5 +453,4 @@
     .modal-imagen {
         height: 180px;
     }
-
 }
